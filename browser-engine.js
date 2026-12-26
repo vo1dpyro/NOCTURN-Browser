@@ -1,121 +1,131 @@
 const urlField = document.getElementById('url-field');
-const renderEngine = document.getElementById('web-render-engine');
 const tabStrip = document.getElementById('tab-strip');
-const newTabBtn = document.getElementById('new-tab-btn');
-const refreshBtn = document.getElementById('refresh-btn');
+const newTabButton = document.getElementById('new-tab-btn');
+const backButton = document.getElementById('back-btn');
+const forwardButton = document.getElementById('forward-btn');
+const refreshButton = document.getElementById('refresh-btn');
+const urlForm = document.getElementById('url-form');
+const content = document.getElementById('browser-content');
+const statusMessage = document.getElementById('status-message');
 
-// --- HELPER FUNCTION: SWITCH TO A TAB ---
-function activateTab(tabElement, pageUrl, cleanDisplayUrl, tabTitleText) {
-    const currentActive = document.querySelector('.tab.active');
-    if (currentActive) {
-        currentActive.classList.remove('active');
-    }
-    tabElement.classList.add('active');
-    renderEngine.src = pageUrl;
-    urlField.value = cleanDisplayUrl;
-    tabElement.querySelector('.tab-title').textContent = tabTitleText;
+let activeTabId = null;
+let tabs = [];
+let statusTimeout;
+
+function showMessage(message) {
+    statusMessage.textContent = message;
+    statusMessage.hidden = false;
+    window.clearTimeout(statusTimeout);
+    statusTimeout = window.setTimeout(() => {
+        statusMessage.hidden = true;
+    }, 3500);
 }
 
-// --- HELPER FUNCTION: CHECK IF ANY TABS ARE LEFT ---
-// If zero tabs remain, this closes the app when running on desktop!
-function checkEmptyBrowser() {
-    const remainingTabs = document.querySelectorAll('.tab');
+function syncContentBounds() {
+    const bounds = content.getBoundingClientRect();
+    window.nocturn.setContentBounds({
+        x: Math.round(bounds.left),
+        y: Math.round(bounds.top),
+        width: Math.round(bounds.width),
+        height: Math.round(bounds.height)
+    });
+}
 
-    if (remainingTabs.length === 0) {
-        console.log("No tabs remaining. Initiating application shutdown sequence...");
+function renderTabs(state) {
+    activeTabId = state.activeTabId;
+    tabs = state.tabs;
+    tabStrip.replaceChildren();
 
-        // THE DESKTOP CLOSE HOOK:
-        // When running inside Electron at home, this safely shuts down the real app window.
-        if (window.process && window.process.type === 'renderer') {
-            const { ipcRenderer } = require('electron');
-            ipcRenderer.send('close-active-window');
-        } else {
-            // Fallback for school simulation so you can see it working
-            alert("NOCTURN Engine: Last tab closed. Application would exit here on desktop!");
-            renderEngine.src = "about:blank";
-            urlField.value = "";
-        }
+    for (const tab of tabs) {
+        const element = document.createElement('div');
+        element.className = `tab${tab.id === activeTabId ? ' active' : ''}`;
+        element.dataset.tabId = tab.id;
+        element.title = tab.title;
+
+        const title = document.createElement('span');
+        title.className = 'tab-title';
+        title.textContent = tab.title;
+        if (tab.isLoading) title.classList.add('loading');
+
+        const close = document.createElement('button');
+        close.className = 'close-tab-btn';
+        close.type = 'button';
+        close.setAttribute('aria-label', `Close ${tab.title}`);
+        close.textContent = '×';
+        close.addEventListener('click', (event) => {
+            event.stopPropagation();
+            window.nocturn.closeTab(tab.id);
+        });
+
+        element.append(title, close);
+        element.addEventListener('click', () => window.nocturn.activateTab(tab.id));
+        tabStrip.append(element);
+    }
+
+    tabStrip.append(newTabButton);
+    const activeTab = tabs.find((tab) => tab.id === activeTabId);
+    if (activeTab) {
+        urlField.value = activeTab.displayUrl;
+        backButton.disabled = !activeTab.canGoBack;
+        forwardButton.disabled = !activeTab.canGoForward;
+        refreshButton.classList.toggle('is-loading', activeTab.isLoading);
     }
 }
 
-// --- FUNCTION 1: PROTOCOL ROUTING ENGINE (ENTER KEY) ---
-urlField.addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') {
-        let inputUrl = urlField.value.trim();
-        const activeTab = document.querySelector('.tab.active');
+function navigateActiveTab() {
+    if (!activeTabId) return;
+    window.nocturn.navigate(activeTabId, urlField.value);
+    urlField.blur();
+}
 
-        if (inputUrl.toLowerCase() === 'nocturn://homepage') {
-            activateTab(activeTab, "home.html", "NOCTURN://HomePage", "NOCTURN Homepage");
-        } else if (inputUrl.toLowerCase() === 'nocturn://newtab') {
-            activateTab(activeTab, "newtab.html", "NOCTURN://NewTab", "NOCTURN New Tab");
-        } else {
-            renderEngine.src = inputUrl;
-            if (activeTab) {
-                activeTab.querySelector('.tab-title').textContent = inputUrl;
-            }
+urlForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    navigateActiveTab();
+});
+
+urlField.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        const activeTab = tabs.find((tab) => tab.id === activeTabId);
+        if (activeTab) urlField.value = activeTab.displayUrl;
+        urlField.blur();
+    }
+});
+
+newTabButton.addEventListener('click', () => window.nocturn.newTab('nocturn://newtab'));
+backButton.addEventListener('click', () => activeTabId && window.nocturn.goBack(activeTabId));
+forwardButton.addEventListener('click', () => activeTabId && window.nocturn.goForward(activeTabId));
+refreshButton.addEventListener('click', () => activeTabId && window.nocturn.reload(activeTabId));
+
+window.addEventListener('resize', syncContentBounds);
+window.nocturn.onTabsChanged(renderTabs);
+window.nocturn.onFocusAddress(() => {
+    urlField.focus();
+    urlField.select();
+});
+window.nocturn.onNavigationError(showMessage);
+window.nocturn.onOpenRequest((url) => window.nocturn.newTab(url));
+
+window.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey) {
+        if (event.key.toLowerCase() === 'l') {
+            event.preventDefault();
+            urlField.focus();
+            urlField.select();
+        } else if (event.key.toLowerCase() === 't') {
+            event.preventDefault();
+            window.nocturn.newTab('nocturn://newtab');
+        } else if (event.key.toLowerCase() === 'w') {
+            event.preventDefault();
+            if (activeTabId) window.nocturn.closeTab(activeTabId);
+        } else if (event.key.toLowerCase() === 'r') {
+            event.preventDefault();
+            if (activeTabId) window.nocturn.reload(activeTabId);
         }
     }
 });
 
-// --- FUNCTION 2: REFRESH TRIGGER ---
-refreshBtn.addEventListener('click', function() {
-    const currentSrc = renderEngine.src;
-    renderEngine.src = '';
-    renderEngine.src = currentSrc;
+window.nocturn.getTabs().then(renderTabs).catch((error) => {
+    console.error('Could not load browser tabs:', error);
+    showMessage('Could not initialize browser tabs.');
 });
-
-// --- FUNCTION 3: CONNECTING THE VERY FIRST DEFAULT TAB ---
-const defaultTab = document.querySelector('.tab');
-if (defaultTab) {
-    defaultTab.addEventListener('click', function() {
-        activateTab(defaultTab, "home.html", "NOCTURN://HomePage", "NOCTURN Homepage");
-    });
-
-    defaultTab.querySelector('.close-tab-btn').addEventListener('click', function(e) {
-        e.stopPropagation();
-        defaultTab.remove();
-        // Check if that was our only tab
-        checkEmptyBrowser();
-    });
-}
-
-// --- FUNCTION 4: NEW TAB INJECTOR WITH SWITCHING & EXIT BRAINS ---
-newTabBtn.addEventListener('click', function() {
-    const newTab = document.createElement('div');
-    newTab.className = 'tab';
-    newTab.innerHTML = `
-        <span class="tab-title">NOCTURN New Tab</span>
-        <button class="close-tab-btn">×</button>
-    `;
-
-    tabStrip.insertBefore(newTab, newTabBtn);
-    activateTab(newTab, "newtab.html", "NOCTURN://NewTab", "NOCTURN New Tab");
-
-    newTab.addEventListener('click', function() {
-        if (newTab.classList.contains('active')) return;
-
-        if (urlField.value === "NOCTURN://HomePage") {
-            activateTab(newTab, "home.html", "NOCTURN://HomePage", "NOCTURN Homepage");
-        } else {
-            activateTab(newTab, "newtab.html", "NOCTURN://NewTab", "NOCTURN New Tab");
-        }
-    });
-
-    newTab.querySelector('.close-tab-btn').addEventListener('click', function(e) {
-        e.stopPropagation();
-        const wasActive = newTab.classList.contains('active');
-        newTab.remove();
-
-        // First, check if there are absolutely no tabs left
-        const tabs = document.querySelectorAll('.tab');
-        if (tabs.length === 0) {
-            checkEmptyBrowser();
-            return;
-        }
-
-        // If tabs are left, automatically select the last remaining one
-        if (wasActive) {
-            tabs[tabs.length - 1].click();
-        }
-    });
-});
+requestAnimationFrame(syncContentBounds);

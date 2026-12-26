@@ -1,34 +1,35 @@
-# 🌌 Vo1dpyros NOCTURN (v1.0.0 - Legacy Archive)
+# 🌌 Vo1dpyros NOCTURN
 
-Welcome to the source code repository for **NOCTURN**, a custom, independent desktop web browser built from scratch. This repository contains the legacy v1.0.0 architecture featuring a sleek gray, black, and purple user interface.
+**NOCTURN** is an independent desktop browser built with Electron, with a dark purple interface, isolated page contents, multi-tab browsing, and optional Discord Rich Presence.
 
-## 🚀 How to Run from Source
+## Run from source
 
-If you want to test the browser or explore the codebase directly from the raw files, follow these steps.
+Requirements: Node.js 22 or newer and npm.
 
-### Prerequisites
-You need **Node.js** installed on your computer to run the development environment.
-* Download it from [nodejs.org](https://nodejs.org/) if you don't have it.
+```sh
+npm install
+npm start
+```
 
-### Installation & Launch
+Use the address bar to enter a URL or search term. Tabs have independent page state and history; shortcuts include `Ctrl/Cmd+L` (address bar), `Ctrl/Cmd+T` (new tab), `Ctrl/Cmd+W` (close tab), and `Ctrl/Cmd+R` (reload).
 
-1. **Clone or Download the Repository:**
-   Download this repository as a `.zip` file and extract it to your computer, or clone it using Git.
+## Discord Rich Presence
 
-2. **Change Directory:**
-   Open your terminal and run: cd path/to/your/NOCTURN-folder
+Create a Discord application and set its application ID in `NOCTURN_DISCORD_CLIENT_ID` before starting NOCTURN. Discord's desktop client must be running. Rich Presence reports NOCTURN and the number of open tabs; it does not share visited URLs or page titles. If the variable is unset, Discord integration remains off.
 
-3. **Install Dependencies:**
-   Run the package manager command: npm install
+On macOS or Linux, start it with:
 
-4. **Launch the Browser:**
-   Start the application by running: npm start
+```sh
+NOCTURN_DISCORD_CLIENT_ID=your_application_id npm start
+```
 
-## 🛠️ Tech Stack
-* **Runtime:** Node.js
-* **Framework:** Electron.js
-* **Frontend:** HTML5, Custom CSS3 (Sleek Flat Design), JavaScript (`browser-engine.js`)
+In PowerShell:
 
-## 📜 Version History
-* **v1.0.0 (Current):** Initial public source release featuring basic tab routing and custom UI styles.
-* *Note: v1.1.0 patch featuring dynamic tab isolation and local file path bug fixes is dropping soon!*
+```powershell
+$env:NOCTURN_DISCORD_CLIENT_ID = "your_application_id"
+npm start
+```
+
+## Development
+
+Run the navigation tests with `npm test`. The browser chrome runs in a context-isolated Electron window; every tab's web content runs in its own sandboxed `WebContentsView`.
