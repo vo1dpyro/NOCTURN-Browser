@@ -33,6 +33,16 @@
         }
         .shortcut-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 500px; width: 100%; padding: 0 20px; }
         .shortcut-card { background: var(--page-panel); border: 1px solid var(--page-border); border-radius: 12px; padding: 20px; text-align: center; }
+        @media (max-width: 420px) {
+            body { height: auto; min-height: 100vh; padding: 24px 16px; }
+            .logo-container { margin-bottom: 28px; }
+            .logo-text { font-size: clamp(32px, 11vw, 42px); }
+            .shortcut-grid { gap: 8px; padding: 0; }
+            .shortcut-card { padding: 14px 8px; }
+        }
+        @media (max-height: 480px) {
+            body { height: auto; min-height: 100vh; overflow-y: auto; padding-top: 20px; padding-bottom: 20px; }
+        }
     </style>
 </head>
 <body>

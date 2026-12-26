@@ -310,8 +310,8 @@ function createWindow() {
     browserWindow = new BrowserWindow({
         width: 1280,
         height: 800,
-        minWidth: 720,
-        minHeight: 480,
+        minWidth: 320,
+        minHeight: 320,
         backgroundColor: '#0b0b0e',
         title: 'NOCTURN Browser',
         webPreferences: {
