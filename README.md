@@ -1,6 +1,8 @@
 # 🌌 Vo1dpyros NOCTURN
 
-**NOCTURN** is an independent desktop browser built with Electron, with a dark purple interface, isolated page contents, multi-tab browsing, and Discord Rich Presence.
+**NOCTURN** is an independent browser for desktop and mobile. The desktop app
+uses Electron with isolated page contents, multi-tab browsing, and Discord
+Rich Presence; the native mobile app is built with Expo and React Native.
 
 ## Run from source
 
@@ -19,7 +21,16 @@ Open **Settings** from the toolbar or enter `nocturn://settings` to choose among
 
 ## iOS and Android
 
-NOCTURN does not currently have iOS or Android app builds, so there is no mobile installation method or app-store download yet. The desktop Electron interface adapts its layout to narrow and short windows, but responsive styling alone does not make it installable as a phone app.
+A separate Expo/React Native browser app is available in [`mobile/`](mobile/),
+using the native platform WebView with tabs, navigation controls, and locally
+saved themes. To run it during development, install Node.js 22 or newer and
+npm, then run `cd mobile && npm install && npm start` and open it with Expo Go.
+This is a development session, not a standalone installation.
+
+To create installable Android APK or iOS builds, follow the
+[mobile build instructions](mobile/README.md). Those builds require an Expo
+account and EAS setup; iOS device builds also require Apple signing. There are
+no prebuilt mobile downloads in this repository yet.
 
 ## Discord Rich Presence
 
