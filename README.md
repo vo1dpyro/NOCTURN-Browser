@@ -1,6 +1,6 @@
 # 🌌 Vo1dpyros NOCTURN
 
-**NOCTURN** is an independent desktop browser built with Electron, with a dark purple interface, isolated page contents, multi-tab browsing, and optional Discord Rich Presence.
+**NOCTURN** is an independent desktop browser built with Electron, with a dark purple interface, isolated page contents, multi-tab browsing, and Discord Rich Presence.
 
 ## Run from source
 
@@ -15,9 +15,9 @@ Use the address bar to enter a URL or search term. Tabs have independent page st
 
 ## Discord Rich Presence
 
-Create a Discord application and set its application ID in `NOCTURN_DISCORD_CLIENT_ID` before starting NOCTURN. Discord's desktop client must be running. Rich Presence reports NOCTURN and the number of open tabs; it does not share visited URLs or page titles. If the variable is unset, Discord integration remains off.
+Discord Rich Presence uses the NOCTURN application by default; Discord's desktop client must be running. Presence reports NOCTURN and the number of open tabs, but does not share visited URLs or page titles. The application ID is public and safe to include in the client. Never put the Discord client secret in this app.
 
-On macOS or Linux, start it with:
+To use a different Discord application when developing a fork, set `NOCTURN_DISCORD_CLIENT_ID` before starting NOCTURN. On macOS or Linux:
 
 ```sh
 NOCTURN_DISCORD_CLIENT_ID=your_application_id npm start

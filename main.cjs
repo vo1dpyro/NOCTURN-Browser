@@ -5,6 +5,7 @@ const { app, BrowserWindow, WebContentsView, ipcMain, shell } = require('electro
 const { getDisplayTitle, resolveInput } = require('./src/navigation.cjs');
 
 const tabs = new Map();
+const discordApplicationId = '1586506258683265069';
 let browserWindow;
 let activeTabId = null;
 let contentBounds = { x: 0, y: 112, width: 1280, height: 688 };
@@ -260,11 +261,7 @@ function updateDiscordPresence() {
 }
 
 async function initializeDiscordPresence() {
-    const clientId = process.env.NOCTURN_DISCORD_CLIENT_ID;
-    if (!clientId) {
-        console.info('Discord Rich Presence is disabled; set NOCTURN_DISCORD_CLIENT_ID to enable it.');
-        return;
-    }
+    const clientId = process.env.NOCTURN_DISCORD_CLIENT_ID || discordApplicationId;
 
     try {
         const DiscordRPC = require('discord-rpc');
