@@ -28,9 +28,22 @@ npx eas-cli@latest login
 npx eas-cli@latest init
 ```
 
-For a phone-only build, the Expo project is connected to this repository with
-`mobile` as its base directory. Open **Workflows** in the Expo project and run
-the **iOS preview** workflow after it appears there.
+### Build from GitHub on a phone
+
+The repository includes a manually triggered GitHub Actions workflow, so a
+local Node.js terminal is not required:
+
+1. Create an Expo access token in your Expo account and add it as a repository
+   secret named `EXPO_TOKEN` under **Settings → Secrets and variables →
+   Actions**. Never commit the token.
+2. Make sure the EAS project has Apple signing credentials and your iPhone is
+   registered for internal distribution.
+3. In the repository's **Actions** tab, run **iOS EAS preview**.
+
+The workflow submits the `preview` profile to EAS. After the cloud build
+finishes, use its EAS build link to install the app. If signing credentials
+have not been configured for EAS yet, they must be set up before the workflow
+can complete.
 
 Create an Android APK for direct testing:
 
