@@ -6,9 +6,12 @@ const { getDisplayTitle, resolveInput } = require('./src/navigation.cjs');
 
 const tabs = new Map();
 const discordApplicationId = '1586506258683265069';
+const themeIds = new Set(['nocturn', 'abyss', 'ocean', 'forest', 'rose', 'light']);
 let browserWindow;
 let activeTabId = null;
 let contentBounds = { x: 0, y: 112, width: 1280, height: 688 };
+let currentTheme = 'nocturn';
+let settingsOpen = false;
 let discordClient;
 let discordReady = false;
 
@@ -41,7 +44,7 @@ function getTab(id) {
 function updateViewVisibility() {
     for (const [id, tab] of tabs) {
         tab.view.setBounds(contentBounds);
-        tab.view.setVisible(id === activeTabId);
+        tab.view.setVisible(id === activeTabId && !settingsOpen);
     }
 }
 
@@ -54,6 +57,18 @@ function activateTab(id) {
 
 function getInternalUrl(page) {
     return pathToFileURL(path.join(__dirname, page)).href;
+}
+
+function applyThemeToTab(tab) {
+    if (!tab.displayUrl.startsWith('nocturn://') || tab.view.webContents.isDestroyed()) return;
+
+    tab.view.webContents.executeJavaScript(
+        `document.documentElement.dataset.theme = ${JSON.stringify(currentTheme)}`
+    ).catch((error) => {
+        if (!tab.view.webContents.isDestroyed()) {
+            console.error('Could not apply browser theme to internal page:', error);
+        }
+    });
 }
 
 function navigateTab(tab, input) {
@@ -136,6 +151,7 @@ function createTab(input = 'nocturn://newtab') {
 
     const contents = view.webContents;
     contents.on('before-input-event', handleBrowserShortcut);
+    contents.on('did-finish-load', () => applyThemeToTab(tab));
     contents.setWindowOpenHandler(({ url }) => {
         browserWindow.webContents.send('tabs:open-request', url);
         return { action: 'deny' };
@@ -248,6 +264,16 @@ function registerIpcHandlers() {
         contentBounds = bounds;
         updateViewVisibility();
     });
+    ipcMain.on('browser:set-theme', (event, theme) => {
+        if (event.sender !== browserWindow?.webContents || !themeIds.has(theme)) return;
+        currentTheme = theme;
+        for (const tab of tabs.values()) applyThemeToTab(tab);
+    });
+    ipcMain.on('browser:settings-open', (event, isOpen) => {
+        if (event.sender !== browserWindow?.webContents || typeof isOpen !== 'boolean') return;
+        settingsOpen = isOpen;
+        updateViewVisibility();
+    });
 }
 
 function updateDiscordPresence() {
@@ -308,6 +334,7 @@ function createWindow() {
         }
         tabs.clear();
         activeTabId = null;
+        settingsOpen = false;
         browserWindow = null;
         updateDiscordPresence();
     });

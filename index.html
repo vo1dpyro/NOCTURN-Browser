@@ -31,10 +31,64 @@
                 <input type="text" id="url-field" value="NOCTURN://HomePage" aria-label="Search or enter address" spellcheck="false" autocomplete="off">
                 <kbd>Ctrl L</kbd>
             </form>
-            <div class="brand-mark" aria-label="NOCTURN">N</div>
+            <button class="settings-btn" id="settings-btn" type="button" aria-label="Open settings" title="Settings">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.8.6l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.5-1.15l-.09-.01-1.7-2.94.05-.07a1.7 1.7 0 0 0 .12-1.88l-.04-.08-1.7-2.94.06-.06a1.7 1.7 0 0 0 .34-1.88l-.03-.08 1.7-2.94.08.02a1.7 1.7 0 0 0 1.8-.6l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.5 1.15l.09.01 1.7 2.94-.05.07a1.7 1.7 0 0 0-.12 1.88l.04.08 1.7 2.94-.06.06z"></path></svg>
+            </button>
         </div>
     </header>
     <main id="browser-content" aria-label="Web page"></main>
+    <section id="settings-page" aria-label="Browser settings" hidden>
+        <div class="settings-layout">
+            <aside class="settings-sidebar">
+                <div class="settings-brand"><span class="settings-brand-mark">N</span><span>NOCTURN<br><small>SETTINGS</small></span></div>
+                <button class="settings-nav active" type="button" data-section="appearance-settings">Appearance</button>
+                <button class="settings-nav" type="button" data-section="network-settings">NOCTURN Network</button>
+            </aside>
+            <div class="settings-content">
+                <header class="settings-heading">
+                    <div>
+                        <div class="settings-eyebrow">MAKE IT YOURS</div>
+                        <h1>Settings</h1>
+                        <p>Personalize your browsing experience.</p>
+                    </div>
+                    <button class="settings-back-btn" id="settings-close-btn" type="button">Back to browsing</button>
+                </header>
+
+                <section class="settings-section active" id="appearance-settings">
+                    <div class="section-heading">
+                        <div><h2>Appearance</h2><p>Choose the colors that feel right to you.</p></div>
+                        <span class="section-icon">✦</span>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Browser theme</h3>
+                        <p class="card-description">Your choice is saved on this device.</p>
+                        <div id="theme-options" class="theme-options" role="radiogroup" aria-label="Browser theme"></div>
+                    </div>
+                </section>
+
+                <section class="settings-section" id="network-settings">
+                    <div class="section-heading">
+                        <div><h2>NOCTURN Network</h2><p>Your account, all in one place.</p></div>
+                        <span class="section-icon">◈</span>
+                    </div>
+                    <div class="settings-card account-card">
+                        <div class="account-status"><span class="status-dot"></span> NOT CONNECTED</div>
+                        <h3>Sign in to NOCTURN Network</h3>
+                        <p class="card-description">Account sign-in is not connected yet. This form is a preview; it will not send or save your credentials.</p>
+                        <form id="network-login-form" autocomplete="off">
+                            <label for="network-username">Email or username</label>
+                            <input id="network-username" name="username" type="text" placeholder="you@example.com" autocomplete="username">
+                            <label for="network-password">Password</label>
+                            <input id="network-password" name="password" type="password" placeholder="Enter your password" autocomplete="new-password">
+                            <button class="sign-in-btn" type="submit" disabled>Sign in <span>Coming soon</span></button>
+                        </form>
+                    </div>
+                </section>
+
+                <footer class="settings-footer">NOCTURN <span>•</span> Settings are stored locally on this device.</footer>
+            </div>
+        </div>
+    </section>
     <div id="status-message" role="status" hidden></div>
     <script src="browser-engine.js"></script>
 </body>

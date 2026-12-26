@@ -10,6 +10,8 @@ contextBridge.exposeInMainWorld('nocturn', {
     goForward: (id) => ipcRenderer.invoke('tabs:forward', id),
     reload: (id) => ipcRenderer.invoke('tabs:reload', id),
     setContentBounds: (bounds) => ipcRenderer.send('window:content-bounds', bounds),
+    setTheme: (theme) => ipcRenderer.send('browser:set-theme', theme),
+    setSettingsOpen: (isOpen) => ipcRenderer.send('browser:settings-open', isOpen),
     onTabsChanged: (callback) => {
         const listener = (_event, state) => callback(state);
         ipcRenderer.on('tabs:changed', listener);
