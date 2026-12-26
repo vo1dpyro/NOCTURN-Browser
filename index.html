@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOCTURN Browser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BROWSER UI TOP BAR -->
+    <header id="browser-header">
+
+        <!-- VISUAL TAB STRIP -->
+        <div id="tab-strip">
+            <div class="tab active">
+                <span class="tab-title">NOCTURN Homepage</span>
+                <button class="close-tab-btn">×</button>
+            </div>
+            <button id="new-tab-btn">+</button>
+        </div>
+
+        <!-- CONTROL BUTTONS & URL BAR -->
+        <div class="navigation-bar-row">
+            <div class="nav-cluster">
+                <button class="icon-btn" id="back-btn" aria-label="Back">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button class="icon-btn" id="forward-btn" aria-label="Forward">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+
+            <!-- Custom URL Input Bar Spoofing -->
+            <div class="url-wrapper">
+                <input type="text" id="url-field" value="NOCTURN://HomePage" spellcheck="false">
+            </div>
+
+            <div class="options-cluster">
+                <button class="icon-btn" id="refresh-btn" aria-label="Refresh">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT VIEWPORT -->
+    <main id="browser-content">
+        <!-- Render engine maps to the local file asset -->
+        <iframe id="web-render-engine" src="home.html" frameborder="0"></iframe>
+    </main>
+
+    <script src="browser-engine.js"></script>
+</body>
+</html>
