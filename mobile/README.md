@@ -28,6 +28,10 @@ npx eas-cli@latest login
 npx eas-cli@latest init
 ```
 
+For a phone-only build, the Expo project is connected to this repository with
+`mobile` as its base directory. Open **Workflows** in the Expo project and run
+the **iOS preview** workflow after it appears there.
+
 Create an Android APK for direct testing:
 
 ```sh
