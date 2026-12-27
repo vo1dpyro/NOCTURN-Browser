@@ -14,6 +14,7 @@
       "bundleIdentifier": "com.vo1dpyro.nocturn",
       "supportsTablet": true,
       "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoadsInWebContent": true
         }
