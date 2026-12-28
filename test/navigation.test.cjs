@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { resolveInput } = require('../src/navigation.cjs');
+const { isNocturnNetworkHome, resolveInput } = require('../src/navigation.cjs');
 
 test('resolves built-in NOCTURN pages without case sensitivity', () => {
     assert.deepEqual(resolveInput('NOCTURN://HOMEPAGE'), {
@@ -14,6 +14,14 @@ test('resolves built-in NOCTURN pages without case sensitivity', () => {
 test('adds HTTPS to a bare domain', () => {
     assert.equal(resolveInput('example.com').url, 'https://example.com/');
     assert.equal(resolveInput('localhost:3000').url, 'https://localhost:3000/');
+});
+
+test('identifies only the NOCTURN Network home page for browser search mode', () => {
+    assert.equal(isNocturnNetworkHome('https://nocturnnetwork.dev/'), true);
+    assert.equal(isNocturnNetworkHome('https://www.nocturnnetwork.dev/index.html'), true);
+    assert.equal(isNocturnNetworkHome('https://nocturnnetwork.dev/settings.html'), false);
+    assert.equal(isNocturnNetworkHome('https://example.com/'), false);
+    assert.equal(isNocturnNetworkHome('not a url'), false);
 });
 
 test('turns search terms into an encoded search URL', () => {

@@ -2,7 +2,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { randomUUID } = require('node:crypto');
 const { app, BrowserWindow, WebContentsView, ipcMain, shell } = require('electron');
-const { getDisplayTitle, resolveInput } = require('./src/navigation.cjs');
+const { getDisplayTitle, isNocturnNetworkHome, resolveInput } = require('./src/navigation.cjs');
 
 const tabs = new Map();
 const discordApplicationId = '1586506258683265069';
@@ -70,6 +70,26 @@ function applyThemeToTab(tab) {
     ).catch((error) => {
         if (!tab.view.webContents.isDestroyed()) {
             console.error('Could not apply browser theme to internal page:', error);
+        }
+    });
+}
+
+function showNetworkSearchForBrowser(tab) {
+    const contents = tab.view.webContents;
+    if (contents.isDestroyed()) return;
+    if (!isNocturnNetworkHome(contents.getURL())) return;
+
+    contents.executeJavaScript(`
+        const searchLanding = document.getElementById('nocturn-browser-search');
+        const networkHub = document.getElementById('network-hub');
+        if (searchLanding && networkHub) {
+            searchLanding.hidden = false;
+            networkHub.hidden = true;
+            document.body.classList.add('nocturn-browser-mode');
+        }
+    `).catch((error) => {
+        if (!contents.isDestroyed()) {
+            console.error('Could not show the NOCTURN Network browser search:', error);
         }
     });
 }
@@ -154,7 +174,10 @@ function createTab(input = 'nocturn://newtab') {
 
     const contents = view.webContents;
     contents.on('before-input-event', handleBrowserShortcut);
-    contents.on('did-finish-load', () => applyThemeToTab(tab));
+    contents.on('did-finish-load', () => {
+        applyThemeToTab(tab);
+        showNetworkSearchForBrowser(tab);
+    });
     contents.setWindowOpenHandler(({ url }) => {
         browserWindow.webContents.send('tabs:open-request', url);
         return { action: 'deny' };

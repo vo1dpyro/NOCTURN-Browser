@@ -10,12 +10,18 @@
 <body>
     <main class="newtab">
         <div class="eyebrow">YOUR SPACE, YOUR PACE</div>
-        <h1>Find your next <span>horizon.</span></h1>
-        <p>Search the web or enter an address in the bar above.</p>
+        <h1>Search the <span>web.</span></h1>
+        <form class="newtab-search" action="https://www.google.com/search" method="get" role="search">
+            <label class="sr-only" for="newtab-query">Search the web</label>
+            <input id="newtab-query" name="q" type="search" placeholder="Search or enter a question" autocomplete="off" autofocus>
+            <button type="submit" aria-label="Search">⌕</button>
+        </form>
+        <p>Or enter an address in the bar above.</p>
         <div class="quick-links">
             <a href="https://github.com"><span>GH</span>GitHub</a>
             <a href="https://youtube.com"><span>▶</span>YouTube</a>
             <a href="https://discord.com"><span>◉</span>Discord</a>
+            <a href="https://nocturnnetwork.dev"><span>NN</span>Network</a>
         </div>
         <div class="footer-note">NOCTURN <i></i> A quieter way through the web</div>
     </main>

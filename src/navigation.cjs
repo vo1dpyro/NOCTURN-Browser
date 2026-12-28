@@ -56,4 +56,14 @@ function getDisplayTitle(title, url) {
     }
 }
 
-module.exports = { getDisplayTitle, resolveInput };
+function isNocturnNetworkHome(input) {
+    try {
+        const url = new URL(input);
+        return ['nocturnnetwork.dev', 'www.nocturnnetwork.dev'].includes(url.hostname)
+            && ['/', '/index.html'].includes(url.pathname);
+    } catch {
+        return false;
+    }
+}
+
+module.exports = { getDisplayTitle, isNocturnNetworkHome, resolveInput };
