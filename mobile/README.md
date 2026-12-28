@@ -2,8 +2,8 @@
 
 The Expo app is a separate native mobile browser for Android and iOS. It uses
 the platform WebView for pages, with browser tabs, navigation controls, saved
-themes, and a NOCTURN Network sign-in preview that does not send or store
-credentials.
+themes, and NOCTURN Network email/password sign-in with profile and optional
+theme synchronization through Supabase.
 
 ## Run on a device for development
 

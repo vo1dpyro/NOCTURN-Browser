@@ -17,7 +17,9 @@ These commands run the source in Electron; they do not create a packaged install
 
 Use the address bar to enter a URL or search term. Tabs have independent page state and history; shortcuts include `Ctrl/Cmd+L` (address bar), `Ctrl/Cmd+T` (new tab), `Ctrl/Cmd+W` (close tab), and `Ctrl/Cmd+R` (reload).
 
-Open **Settings** from the toolbar or enter `nocturn://settings` to choose among six themes. Your theme is saved locally and also colors NOCTURN's built-in home and new-tab pages. The NOCTURN Network sign-in is a nonfunctional preview; it does not send or store credentials and is not connected to any API.
+Open **Settings** from the toolbar or enter `nocturn://settings` to choose among themes. Your theme is saved locally and also colors NOCTURN's built-in home and new-tab pages. The NOCTURN Network panel supports Supabase email/password sign-in, account creation, handle updates, and optional cross-app theme sync. It uses the public publishable key in `mobile/auth-config.js`; never put a Supabase service-role key in the browser.
+
+Network profile sync expects a `public.profiles` table with `id` referencing `auth.users`, `handle`, `theme_preset`, and `updated_at` columns. Enable row-level security and restrict profile reads/inserts/updates to `auth.uid() = id`; make `handle` unique if handles should be claimed once. Email confirmation behavior follows the Supabase project's Auth settings.
 
 ## iOS and Android
 

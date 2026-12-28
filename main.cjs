@@ -6,7 +6,10 @@ const { getDisplayTitle, resolveInput } = require('./src/navigation.cjs');
 
 const tabs = new Map();
 const discordApplicationId = '1586506258683265069';
-const themeIds = new Set(['nocturn', 'abyss', 'ocean', 'forest', 'rose', 'light']);
+const themeIds = new Set([
+    'nocturn', 'abyss', 'ocean', 'forest', 'rose', 'light',
+    'void_purple', 'cosmic_garou', 'gear5_luffy', 'zoro'
+]);
 let browserWindow;
 let activeTabId = null;
 let contentBounds = { x: 0, y: 112, width: 1280, height: 688 };

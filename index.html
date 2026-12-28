@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://hivhbojqgjojelwwzxvt.supabase.co;">
     <title>NOCTURN Browser</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -72,24 +72,51 @@
                         <span class="section-icon">◈</span>
                     </div>
                     <div class="settings-card account-card">
-                        <div class="account-status"><span class="status-dot"></span> NOT CONNECTED</div>
+                        <div class="account-status"><span class="status-dot" id="network-status-dot"></span><span id="network-connection-state">NOT CONNECTED</span></div>
                         <h3>Sign in to NOCTURN Network</h3>
-                        <p class="card-description">Account sign-in is not connected yet. This form is a preview; it will not send or save your credentials.</p>
+                        <p class="card-description" id="network-card-description">Sign in or create a NOCTURN Network account to sync your handle and theme.</p>
                         <form id="network-login-form" autocomplete="off">
-                            <label for="network-username">Email or username</label>
-                            <input id="network-username" name="username" type="text" placeholder="you@example.com" autocomplete="username">
+                            <label for="network-email">Email</label>
+                            <input id="network-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
                             <label for="network-password">Password</label>
-                            <input id="network-password" name="password" type="password" placeholder="Enter your password" autocomplete="new-password">
-                            <button class="sign-in-btn" type="submit" disabled>Sign in <span>Coming soon</span></button>
+                            <input id="network-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+                            <div class="network-auth-actions">
+                                <button class="sign-in-btn" id="network-sign-in" type="submit">Sign in</button>
+                                <button class="network-secondary-btn" id="network-sign-up" type="submit">Sign up</button>
+                            </div>
                         </form>
+                        <div class="network-profile" id="network-profile" hidden>
+                            <p class="network-account-email" id="network-account-email"></p>
+                            <label for="network-handle">Handle</label>
+                            <input id="network-handle" type="text" maxlength="24" autocomplete="off" placeholder="your_handle">
+                            <label for="network-theme">Theme preset</label>
+                            <select id="network-theme">
+                                <option value="void_purple">Void Purple</option>
+                                <option value="cosmic_garou">Cosmic Garou</option>
+                                <option value="gear5_luffy">Gear 5 Luffy</option>
+                                <option value="zoro">Zoro</option>
+                            </select>
+                            <label for="network-theme-scope">Theme scope</label>
+                            <select id="network-theme-scope">
+                                <option value="global">Synced everywhere (NOCTURN Network)</option>
+                                <option value="app">This app only (NOCTURN Browser)</option>
+                            </select>
+                            <p class="network-scope-hint" id="network-scope-hint"></p>
+                            <div class="network-auth-actions">
+                                <button class="sign-in-btn" id="network-save-profile" type="button">Save profile</button>
+                                <button class="network-secondary-btn" id="network-sign-out" type="button">Sign out</button>
+                            </div>
+                        </div>
+                        <p class="network-status" id="network-status" role="status" aria-live="polite" hidden></p>
                     </div>
                 </section>
 
-                <footer class="settings-footer">NOCTURN <span>•</span> Settings are stored locally on this device.</footer>
+                <footer class="settings-footer">NOCTURN <span>•</span> Theme preferences stay local unless you choose Network sync.</footer>
             </div>
         </div>
     </section>
     <div id="status-message" role="status" hidden></div>
-    <script src="browser-engine.js"></script>
+    <script src="mobile/auth-config.js"></script>
+    <script type="module" src="browser-engine.js"></script>
 </body>
 </html>
